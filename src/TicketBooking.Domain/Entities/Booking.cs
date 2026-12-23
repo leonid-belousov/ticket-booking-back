@@ -44,7 +44,7 @@ public class Booking : BaseEntity
         EnsurePending();
         if (now < ExpiresAt)
         {
-            throw new DomainException("Booking has expired.");
+            throw new DomainException("Booking has not expired yet.");
         }
 
         Status = BookingStatus.Expired;

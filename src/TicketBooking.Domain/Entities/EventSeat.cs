@@ -43,7 +43,7 @@ public class EventSeat : BaseEntity
 
     public void Release(Guid bookingId)
     {
-        EnsureHeld();
+        EnsureHeldBy(bookingId);
 
         Status = EventSeatStatus.Available;
         BookingId = null;
@@ -51,15 +51,21 @@ public class EventSeat : BaseEntity
 
     public void MarkSold(Guid bookingId)
     {
-        EnsureHeld();
+        EnsureHeldBy(bookingId);
+
         Status = EventSeatStatus.Sold;
     }
 
-    private void EnsureHeld()
+    private void EnsureHeldBy(Guid bookingId)
     {
         if (Status != EventSeatStatus.Held)
         {
-            throw new DomainException("Seat is not available for booking.");
+            throw new DomainException("Seat is not held.");
+        }
+
+        if (BookingId != bookingId)
+        {
+            throw new DomainException("Seat is held by another booking.");
         }
     }
 }
