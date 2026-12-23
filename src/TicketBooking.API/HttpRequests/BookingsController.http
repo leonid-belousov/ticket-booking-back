@@ -12,6 +12,7 @@ Accept: application/json
 POST {{baseUrl}}/api/bookings
 Content-Type: application/json
 
+
 {
   "userId": "{{userId}}",
   "eventId": "{{eventId}}",

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TicketBooking.Domain.Entities;
 using TicketBooking.Domain.Entities.BaseEntities;
+using TicketBooking.Infrastructure.Messaging;
 
 namespace TicketBooking.Infrastructure.Persistence;
 
@@ -20,6 +21,7 @@ public class AppDbContext : DbContext
     public DbSet<BookingItem> BookingItems => Set<BookingItem>();
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<Ticket> Tickets => Set<Ticket>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
