@@ -1,0 +1,49 @@
+﻿@baseUrl = http://localhost:5176
+@eventId = 24eea98c-8a2d-4c48-a811-7ca09f121bf7
+@userId = 89ff1bd1-1ec0-423f-baae-381087ac648d
+@seatId1 = 03c51920-9440-43c7-bf1c-e6471a5fcf90
+@seatId2 = 052d0813-353c-49a9-a882-fabf486e6a5b
+
+### 1. Начальное состояние: оба места Available
+GET {{baseUrl}}/api/bookings/events/{{eventId}}/seats
+Accept: application/json
+
+### 2. Бронируем два места: ожидаем 200
+POST {{baseUrl}}/api/bookings
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "eventId": "{{eventId}}",
+  "eventSeatIds": ["{{seatId1}}", "{{seatId2}}"]
+}
+
+### 3. Бронируем занятое место: ожидаем 409
+POST {{baseUrl}}/api/bookings
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "eventId": "{{eventId}}",
+  "eventSeatIds": ["{{seatId1}}"]
+}
+
+### 4. Оба места Held
+GET {{baseUrl}}/api/bookings/events/{{eventId}}/seats
+Accept: application/json
+
+### Теперь выполните SQL ниже и подождите 30 секунд
+
+### 5. Оба места снова Available
+GET {{baseUrl}}/api/bookings/events/{{eventId}}/seats
+Accept: application/json
+
+### 6. Повторная бронь после истечения: ожидаем 200
+POST {{baseUrl}}/api/bookings
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "eventId": "{{eventId}}",
+  "eventSeatIds": ["{{seatId1}}"]
+}

@@ -14,6 +14,7 @@ public static class ServiceCollectionExtensions
             options.UseNpgsql(configuration.GetConnectionString("TicketBookingDb")));
 
         services.AddScoped<BookingService>();
+        services.AddScoped<BookingExpirationService>();
         return services;
     }
 }
