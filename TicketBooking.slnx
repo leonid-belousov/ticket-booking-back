@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path="docker-compose.yaml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/TicketBooking.API/TicketBooking.API.csproj" />
     <Project Path="src/TicketBooking.Domain/TicketBooking.Domain.csproj" />
