@@ -10,4 +10,8 @@
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\TicketBooking.Domain\TicketBooking.Domain.csproj" />
+    </ItemGroup>
+
 </Project>
