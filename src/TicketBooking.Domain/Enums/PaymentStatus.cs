@@ -5,5 +5,5 @@ public enum PaymentStatus
     Pending,
     Succeeded,
     Failed,
-    Canceled
+    Cancelled
 }
