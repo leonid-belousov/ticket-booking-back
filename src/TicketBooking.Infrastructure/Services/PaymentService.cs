@@ -10,8 +10,14 @@ namespace TicketBooking.Infrastructure.Services;
 
 public class PaymentService(AppDbContext db)
 {
-    public async Task<Payment> PayAsync(Guid bookingId, Guid key, bool simulateFailure, CancellationToken ct)
+    public async Task<Payment> PayAsync(Guid userId, Guid bookingId, Guid key, bool simulateFailure,
+        CancellationToken ct)
     {
+        if (!await db.Bookings.AnyAsync(p => p.Id == bookingId && p.UserId == userId, ct))
+        {
+            throw new DomainException("Booking not found");
+        }
+
         var existing = await FindAsync(bookingId, key, ct);
         if (existing is not null) return existing;
 

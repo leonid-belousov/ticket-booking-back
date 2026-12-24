@@ -57,22 +57,22 @@ public class TicketEmailService(AppDbContext db, IConfiguration configuration)
                 $"<p>Ряд {ticket.Row}, место {ticket.Seat}</p>" +
                 $"<img src=\"cid:{image.ContentId}\" alt=\"QR-код билета\">"
             );
-
-            body.HtmlBody = html.ToString();
-
-            var message = new MimeMessage();
-            message.From.Add(MailboxAddress.Parse(configuration["Smtp:From"]!));
-            message.To.Add(MailboxAddress.Parse(first.Email));
-            message.Subject = $"Ваши билеты: {first.EventName}";
-            message.Body = body.ToMessageBody();
-
-            using var smtp = new SmtpClient();
-            await smtp.ConnectAsync(configuration["Smtp:Host"]!,
-                int.Parse(configuration["Smtp:Port"]!),
-                SecureSocketOptions.None,
-                ct);
-            await smtp.SendAsync(message, ct);
-            await smtp.DisconnectAsync(true, ct);
         }
+
+        body.HtmlBody = html.ToString();
+
+        var message = new MimeMessage();
+        message.From.Add(MailboxAddress.Parse(configuration["Smtp:From"]!));
+        message.To.Add(MailboxAddress.Parse(first.Email));
+        message.Subject = $"Ваши билеты: {first.EventName}";
+        message.Body = body.ToMessageBody();
+
+        using var smtp = new SmtpClient();
+        await smtp.ConnectAsync(configuration["Smtp:Host"]!,
+            int.Parse(configuration["Smtp:Port"]!),
+            SecureSocketOptions.None,
+            ct);
+        await smtp.SendAsync(message, ct);
+        await smtp.DisconnectAsync(true, ct);
     }
 }

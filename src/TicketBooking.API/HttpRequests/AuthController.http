@@ -1,0 +1,20 @@
+﻿@baseUrl = http://localhost:5176
+
+### Регистрация: 200 и token
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{ "firstName": "Ivan", "lastName": "Petrov", "email": "ivan@example.com", "password": "password1" }
+
+### Вход: 200 и token
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "ivan@example.com", "password": "password1" }
+
+### Бронь: 200 с токеном, 401 без него
+POST {{baseUrl}}/api/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "eventId": "{{eventId}}", "eventSeatIds": ["{{seatId1}}"] }

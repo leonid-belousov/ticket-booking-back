@@ -21,13 +21,6 @@ public static class DbSeeder
             StartsAt = DateTimeOffset.UtcNow.AddDays(30)
         };
         db.AddRange(venue, concert);
-        db.Add(new User()
-        {
-            FirstName = "Test",
-            LastName = "User",
-            Email = "test@example.com",
-            PasswordHash = "not-used-yet"
-        });
 
 
         for (int i = 1; i <= 5; i++)
