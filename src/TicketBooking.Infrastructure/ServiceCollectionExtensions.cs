@@ -16,6 +16,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<BookingService>();
         services.AddScoped<BookingExpirationService>();
         services.AddScoped<PaymentService>();
+        services.AddScoped<TicketService>();
         return services;
     }
 }

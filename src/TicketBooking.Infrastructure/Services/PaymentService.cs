@@ -28,7 +28,7 @@ public class PaymentService(AppDbContext db)
 
         if (locked == 0)
         {
-            return await FindAsync(bookingId, key, ct) ?? throw new DomainException("Booking cannor be paid");
+            return await FindAsync(bookingId, key, ct) ?? throw new DomainException("Booking cannot be paid");
         }
 
         var amount = await db.BookingItems
