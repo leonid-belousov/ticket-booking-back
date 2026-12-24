@@ -1,13 +1,13 @@
 ﻿@baseUrl = http://localhost:5176
-@bookingId = fd3e0dee-e41d-4da7-87ab-ef24bfca5eb4
+@bookingId = 6d05fd7a-bb91-4a27-a11b-b7b75cdd2b8e
 
 ### Неудачная оплата: 200, Failed
-POST {{baseUrl}}/api/bookings/{{bookingId}}/payments?simulateFailure=true
-Idempotency-Key: 21111111-1111-1111-1111-111111111111
+POST {{baseUrl}}/api/bookings/{{bookingId}}/payments?similuteFailure=true
+Idempotency-Key: 3d8f6a12-5b97-4c31-9e04-7a2f8d615b43
 
 ### Успешная оплата: 200, Succeeded
 POST {{baseUrl}}/api/bookings/{{bookingId}}/payments
-Idempotency-Key: 22222222-2222-2222-2222-222222222222
+Idempotency-Key: 3d8f6a12-5b97-4c31-9e04-7a2f8d615b43
 
 ### Повтор с тем же ключом: тот же Id платежа
 POST {{baseUrl}}/api/bookings/{{bookingId}}/payments

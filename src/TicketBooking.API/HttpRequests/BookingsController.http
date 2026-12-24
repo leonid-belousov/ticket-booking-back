@@ -1,8 +1,8 @@
 ﻿@baseUrl = http://localhost:5176
-@eventId = 24eea98c-8a2d-4c48-a811-7ca09f121bf7
-@userId = 89ff1bd1-1ec0-423f-baae-381087ac648d
-@seatId1 = 03c51920-9440-43c7-bf1c-e6471a5fcf90
-@seatId2 = 052d0813-353c-49a9-a882-fabf486e6a5b
+@eventId = 2a944169-b3ef-4e91-923e-a6e32f88bcd4
+@userId = d7125385-d797-41b8-91b9-1d19e80142c5
+@seatId1 = e2c93a6f-7ff3-419e-821e-ceb7a66e9af3
+@seatId2 = df2eef53-b3a5-46bf-83b6-197eaa352cde
 
 ### 1. Начальное состояние: оба места Available
 GET {{baseUrl}}/api/bookings/events/{{eventId}}/seats
